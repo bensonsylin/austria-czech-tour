@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>奧捷雙國・童話仙境 10 日｜台東縣新港區漁會 2027年國外研習考察</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Noto Sans TC 與 Fredoka (可愛圓潤數字/英文字體) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Fredoka"', 'sans-serif'],
+            display: ['"Fredoka"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFF9F0',
+            peach: '#FFE8D6',
+            coral: '#FF7B54',
+            sunny: '#FFD56B',
+            mint: '#52B788',
+            skysoft: '#E3F2FD',
+            skydeep: '#1D6FA5',
+            ink: '#2D2424',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 長輩友善基礎樣式與字體放大模式 */
+    :root {
+      --base-font: 17px;
+    }
+    html {
+      font-size: var(--base-font);
+      scroll-behavior: smooth;
+    }
+    html.large-font {
+      --base-font: 21px;
+    }
+
+    body {
+      background-color: #FFF9F0;
+      background-image: radial-gradient(#FFE1C6 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      color: #2D2424;
+    }
+
+    /* 可愛立體卡片陰影 */
+    .cute-card {
+      box-shadow: 0 8px 0 rgba(45, 36, 36, 0.08), 0 12px 24px rgba(255, 123, 84, 0.08);
+    }
+
+    /* 地圖城市節點動畫 */
+    .map-node {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .map-node:hover {
+      transform: scale(1.12);
+    }
+    .map-node.active .node-pulse {
+      animation: pulseRing 1.6s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.85; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    /* 虛線路線流動效果 */
+    .route-dash {
+      stroke-dasharray: 10 8;
+      animation: dashFlow 30s linear infinite;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -400; }
+    }
+
+    /* 頁籤隱藏捲軸但保留橫向滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 柔和進場動畫 */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen pb-16">
+
+  <!-- 頂部固定導覽與字體放大工具列 -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-4 border-peach shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2 font-black text-ink text-lg md:text-xl">
+        <span class="text-2xl">🏰</span>
+        <span>奧捷童話 10 日</span>
+      </a>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <a href="#tips-section" class="px-4 py-2 rounded-full bg-mint text-white font-bold text-sm md:text-base shadow hover:brightness-105 active:scale-95 transition flex items-center gap-1">
+          <span>🧥</span> 穿著與叮嚀
+        </a>
+        <button id="fontSizeToggle" type="button" onclick="toggleFontSize()" class="px-4 py-2 rounded-full bg-coral text-white font-bold text-sm md:text-base shadow hover:brightness-105 active:scale-95 transition flex items-center gap-1 border-2 border-white">
+          <span>🔍</span> <span id="fontSizeLabel">字體放大</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- 1. 主標題與航班切換區 -->
+    <section class="bg-gradient-to-br from-[#FFF1DC] via-[#FFE8D6] to-[#FFDCC5] rounded-3xl p-6 md:p-8 border-4 border-white cute-card relative overflow-hidden">
+      <!-- 可愛背景裝飾 -->
+      <div class="absolute -right-6 -top-6 text-7xl opacity-20 select-none pointer-events-none">✈️</div>
+      <div class="absolute left-6 bottom-2 text-5xl opacity-15 select-none pointer-events-none">🎶</div>
+
+      <div class="text-center max-w-3xl mx-auto mb-6">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-white text-coral font-bold text-sm md:text-base shadow-sm mb-3">
+          🌸 台東縣新港區漁會 2027年國外研習考察
+        </span>
+        <h1 class="text-3xl md:text-5xl font-black text-ink leading-tight tracking-wide">
+          奧捷雙國・童話仙境 10 日 <span class="inline-block">✈️</span>
+        </h1>
+        <p class="mt-3 text-base md:text-lg text-ink/80 font-medium">
+          夢幻湖鎮哈修塔特 · 世界遺產庫倫洛夫 · 浪漫古城施泰爾 · 捷克白色童話城堡 · 百塔之城布拉格
+        </p>
+      </div>
+
+      <!-- 兩個出發梯次切換按鈕 -->
+      <div class="flex flex-wrap justify-center gap-3 mb-5">
+        <button id="btnBatch1" onclick="selectBatch(1)" class="px-5 py-3 rounded-2xl font-bold text-base md:text-lg transition shadow-md border-2 bg-coral text-white border-white">
+          📅 梯次一：03/03 ~ 03/11（維也納來回）
+        </button>
+        <button id="btnBatch2" onclick="selectBatch(2)" class="px-5 py-3 rounded-2xl font-bold text-base md:text-lg transition shadow-md border-2 bg-white text-ink border-peach hover:bg-cream">
+          📅 梯次二：03/18 ~ 03/27（布拉格來回）
+        </button>
+      </div>
+
+      <!-- 航班資訊顯示卡片 -->
+      <div id="flightCard" class="bg-white rounded-3xl p-5 md:p-6 border-2 border-peach shadow-inner max-w-4xl mx-auto fade-in">
+        <!-- 由 JS 動態填入 -->
+      </div>
+    </section>
+
+    <!-- 2. 互動式可愛旅遊路線地圖區 -->
+    <section class="bg-white rounded-3xl p-5 md:p-7 border-4 border-peach cute-card">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-black text-ink flex items-center gap-2">
+            <span>🗺️</span> 可愛童話路線地圖
+          </h2>
+          <p class="text-base text-ink/75 font-medium mt-1">
+            👉 點擊地圖上的<strong>「城市圓點」</strong>，就能直接看當天的旅遊行程喔！
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream border-2 border-peach text-sm font-bold text-coral">
+          <span>✨</span> 目前高亮：<span id="activeCityBadge">總覽</span>
+        </div>
+      </div>
+
+      <!-- SVG 可愛奧捷地圖 -->
+      <div class="w-full overflow-hidden rounded-3xl bg-gradient-to-b from-[#E8F6FF] via-[#F2FBFF] to-[#EAF9EE] border-2 border-[#C8E6F5] p-2 md:p-4">
+        <svg id="tourMapSvg" viewBox="0 0 820 480" class="w-full h-auto block select-none" role="img" aria-label="奧捷雙國互動旅遊路線圖">
+          <defs>
+            <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#2D2424" flood-opacity="0.12" />
+            </filter>
+            <linearGradient id="czechGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE5D0" />
+              <stop offset="100%" stop-color="#FFD4B2" />
+            </linearGradient>
+            <linearGradient id="austriaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D7F2DC" />
+              <stop offset="100%" stop-color="#BEE8C7" />
+            </linearGradient>
+          </defs>
+
+          <!-- 裝飾雲朵 -->
+          <g fill="#FFFFFF" opacity="0.85">
+            <ellipse cx="110" cy="70" rx="42" ry="18" />
+            <ellipse cx="135" cy="58" rx="28" ry="18" />
+            <ellipse cx="700" cy="95" rx="46" ry="20" />
+            <ellipse cx="675" cy="82" rx="30" ry="18" />
+            <ellipse cx="150" cy="420" rx="38" ry="16" />
+          </g>
+
+          <!-- 捷克可愛輪廓 (上方) -->
+          <path d="M 185 110 C 210 55, 340 40, 445 55 C 530 68, 595 105, 575 155 C 555 205, 490 235, 415 245 C 330 255, 225 225, 195 180 C 175 150, 175 130, 185 110 Z"
+                fill="url(#czechGrad)" stroke="#F4A261" stroke-width="4" filter="url(#softShadow)" />
+          <text x="235" y="135" font-size="20" font-weight="900" fill="#B85C27" opacity="0.55">捷克 Czechia</text>
+
+          <!-- 奧地利可愛輪廓 (下方) -->
+          <path d="M 135 320 C 180 275, 315 250, 445 255 C 565 260, 685 275, 700 330 C 715 385, 620 425, 495 430 C 370 435, 235 425, 155 385 C 120 368, 115 340, 135 320 Z"
+                fill="url(#austriaGrad)" stroke="#52B788" stroke-width="4" filter="url(#softShadow)" />
+          <text x="615" y="388" text-anchor="middle" font-size="20" font-weight="900" fill="#2D6A4F" opacity="0.55">奧地利 Austria</text>
+
+          <!-- 裝飾小山與松樹 -->
+          <g opacity="0.65">
+            <polygon points="210,395 232,355 254,395" fill="#74C69D" />
+            <polygon points="238,395 256,365 274,395" fill="#95D5B2" />
+            <polygon points="520,108 538,76 556,108" fill="#F6BD60" />
+          </g>
+
+          <!-- 虛線旅遊路線 -->
+          <g fill="none" stroke="#FF7B54" stroke-width="5" stroke-linecap="round" class="route-dash">
+            <!-- 布拉格 -> 維也納 -->
+            <path d="M 380 115 Q 640 160, 595 310" />
+            <!-- 維也納 -> 施泰爾 -->
+            <path d="M 595 310 Q 520 275, 445 310" />
+            <!-- 施泰爾 -> 薩爾斯堡 -->
+            <path d="M 445 310 Q 345 270, 265 345" />
+            <!-- 薩爾斯堡 -> 哈修塔特 -->
+            <path d="M 265 345 Q 310 415, 395 390" />
+            <!-- 哈修塔特 -> 庫倫諾夫 -->
+            <path d="M 395 390 Q 345 305, 355 215" />
+            <!-- 庫倫諾夫 -> 赫魯波卡城堡 -->
+            <path d="M 355 215 L 405 182" />
+            <!-- 赫魯波卡城堡 -> 布拉格 -->
+            <path d="M 405 182 Q 360 148, 380 115" />
+          </g>
+
+          <!-- 小飛機裝飾在主航線上 -->
+          <text x="580" y="185" font-size="28" transform="rotate(62 580 185)">✈️</text>
+
+          <!-- 城市節點群組 -->
+          <!-- 1. 布拉格 Prague (Day 6,7,8) -->
+          <g id="node-prague" class="map-node" onclick="focusCity('prague', 'day6')" tabindex="0">
+            <circle class="node-pulse" cx="380" cy="115" r="24" fill="#FF7B54" opacity="0.3" />
+            <circle cx="380" cy="115" r="20" fill="#FF7B54" stroke="#FFFFFF" stroke-width="5" />
+            <text x="380" y="122" text-anchor="middle" font-size="18">🏰</text>
+            <g transform="translate(380, 74)">
+              <rect x="-64" y="-22" width="128" height="32" rx="16" fill="#FFFFFF" stroke="#FF7B54" stroke-width="3" />
+              <text x="0" y="0" text-anchor="middle" font-size="16" font-weight="900" fill="#2D2424">布拉格 Prague</text>
+            </g>
+          </g>
+
+          <!-- 2. 赫魯波卡城堡 Hluboka (Day 5) -->
+          <g id="node-hluboka" class="map-node" onclick="focusCity('hluboka', 'day5')" tabindex="0">
+            <circle class="node-pulse" cx="405" cy="182" r="20" fill="#52B788" opacity="0.3" />
+            <circle cx="405" cy="182" r="17" fill="#FFFFFF" stroke="#52B788" stroke-width="4" />
+            <text x="405" y="189" text-anchor="middle" font-size="15">🤍</text>
+            <g transform="translate(498, 182)">
+              <rect x="-74" y="-16" width="148" height="32" rx="16" fill="#FFFFFF" stroke="#52B788" stroke-width="2.5" />
+              <text x="0" y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#2D2424">赫魯波卡城堡</text>
+            </g>
+          </g>
+
+          <!-- 3. 庫倫諾夫 Cesky Krumlov (Day 5) -->
+          <g id="node-ck" class="map-node" onclick="focusCity('ck', 'day5')" tabindex="0">
+            <circle class="node-pulse" cx="355" cy="215" r="22" fill="#E76F51" opacity="0.3" />
+            <circle cx="355" cy="215" r="18" fill="#E76F51" stroke="#FFFFFF" stroke-width="4" />
+            <text x="355" y="222" text-anchor="middle" font-size="16">🏘️</text>
+            <g transform="translate(245, 215)">
+              <rect x="-82" y="-16" width="164" height="32" rx="16" fill="#FFFFFF" stroke="#E76F51" stroke-width="2.5" />
+              <text x="0" y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#2D2424">庫倫諾夫 CK小鎮</text>
+            </g>
+          </g>
+
+          <!-- 4. 維也納 Vienna (Day 2,3) -->
+          <g id="node-vienna" class="map-node" onclick="focusCity('vienna', 'day2')" tabindex="0">
+            <circle class="node-pulse" cx="595" cy="310" r="24" fill="#1D6FA5" opacity="0.3" />
+            <circle cx="595" cy="310" r="20" fill="#1D6FA5" stroke="#FFFFFF" stroke-width="5" />
+            <text x="595" y="317" text-anchor="middle" font-size="18">🎻</text>
+            <g transform="translate(658, 270)">
+              <rect x="-66" y="-16" width="132" height="32" rx="16" fill="#FFFFFF" stroke="#1D6FA5" stroke-width="3" />
+              <text x="0" y="6" text-anchor="middle" font-size="16" font-weight="900" fill="#2D2424">維也納 Vienna</text>
+            </g>
+          </g>
+
+          <!-- 5. 施泰爾 Steyr (Day 3) -->
+          <g id="node-steyr" class="map-node" onclick="focusCity('steyr', 'day3')" tabindex="0">
+            <circle class="node-pulse" cx="445" cy="310" r="20" fill="#F4A261" opacity="0.3" />
+            <circle cx="445" cy="310" r="17" fill="#F4A261" stroke="#FFFFFF" stroke-width="4" />
+            <text x="445" y="317" text-anchor="middle" font-size="15">🌸</text>
+            <g transform="translate(470, 270)">
+              <rect x="-60" y="-15" width="120" height="30" rx="15" fill="#FFFFFF" stroke="#F4A261" stroke-width="2.5" />
+              <text x="0" y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#2D2424">施泰爾 Steyr</text>
+            </g>
+          </g>
+
+          <!-- 6. 薩爾斯堡 Salzburg (Day 4) -->
+          <g id="node-salzburg" class="map-node" onclick="focusCity('salzburg', 'day4')" tabindex="0">
+            <circle class="node-pulse" cx="265" cy="345" r="22" fill="#9B5DE5" opacity="0.3" />
+            <circle cx="265" cy="345" r="18" fill="#9B5DE5" stroke="#FFFFFF" stroke-width="4" />
+            <text x="265" y="352" text-anchor="middle" font-size="16">🎵</text>
+            <g transform="translate(185, 310)">
+              <rect x="-72" y="-16" width="144" height="32" rx="16" fill="#FFFFFF" stroke="#9B5DE5" stroke-width="2.5" />
+              <text x="0" y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#2D2424">薩爾斯堡 Salzburg</text>
+            </g>
+          </g>
+
+          <!-- 7. 哈修塔特 Hallstatt (Day 4) -->
+          <g id="node-hallstatt" class="map-node" onclick="focusCity('hallstatt', 'day4')" tabindex="0">
+            <circle class="node-pulse" cx="395" cy="390" r="24" fill="#0096C7" opacity="0.3" />
+            <circle cx="395" cy="390" r="20" fill="#0096C7" stroke="#FFFFFF" stroke-width="5" />
+            <text x="395" y="397" text-anchor="middle" font-size="18">⭐</text>
+            <g transform="translate(495, 412)">
+              <rect x="-76" y="-16" width="152" height="32" rx="16" fill="#FFFFFF" stroke="#0096C7" stroke-width="3" />
+              <text x="0" y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#2D2424">哈修塔特 Hallstatt</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. 每日行程頁籤分類區 -->
+    <section id="itinerary-section" class="space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-2xl md:text-3xl font-black text-ink flex items-center gap-2">
+          <span>📋</span> 每日精選行程
+        </h2>
+        <span class="text-sm md:text-base font-bold text-ink/60">
+          （左右滑動或點擊下方按鈕切換天數）
+        </span>
+      </div>
+
+      <!-- 橫向大按鈕頁籤列 -->
+      <div id="tabsContainer" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2">
+        <!-- 由 JS 動態產生 -->
+      </div>
+
+      <!-- 頁籤內容顯示卡片 -->
+      <div id="tabContent" class="bg-white rounded-3xl p-5 md:p-8 border-4 border-peach cute-card fade-in">
+        <!-- 由 JS 動態產生 -->
+      </div>
+    </section>
+
+    <!-- 4. 貼心長輩「3月穿著與旅遊建議」專區 -->
+    <section id="tips-section" class="bg-gradient-to-br from-[#E9F9EE] to-[#FFF9E6] rounded-3xl p-6 md:p-8 border-4 border-white cute-card">
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <span class="inline-block px-4 py-1 rounded-full bg-mint text-white font-bold text-sm md:text-base mb-2">
+          💚 專為長輩準備的貼心小叮嚀
+        </span>
+        <h2 class="text-2xl md:text-3xl font-black text-ink">
+          3月奧捷穿著與旅遊建議
+        </h2>
+        <p class="mt-2 text-base md:text-lg text-ink/80 font-medium">
+          3月當地氣溫約 <strong class="text-coral text-xl">0°C ～ 10°C</strong>（早晚偏冷、室內有暖氣），準備好就不怕冷、玩得更開心！
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+        <!-- 卡片 1：洋蔥式穿法 -->
+        <div class="bg-white rounded-3xl p-5 border-2 border-[#B7E4C7] shadow-sm">
+          <h3 class="text-xl font-black text-ink flex items-center gap-2 mb-3">
+            <span class="text-2xl">🧥</span> 穿著建議（洋蔥式穿法）
+          </h3>
+          <ul class="space-y-2 text-base md:text-lg text-ink/90 leading-relaxed">
+            <li>• <strong>貼身層：</strong>發熱衣（吸濕排汗不悶熱）</li>
+            <li>• <strong>保暖層：</strong>保暖毛衣或刷毛上衣</li>
+            <li>• <strong>外層：</strong>防風防潑水羽絨外套</li>
+            <li>• <strong>配件：</strong>保暖圍巾、毛帽、手套（早晚超需要）</li>
+          </ul>
+        </div>
+
+        <!-- 卡片 2：鞋子建議 -->
+        <div class="bg-white rounded-3xl p-5 border-2 border-[#FFD6A5] shadow-sm">
+          <h3 class="text-xl font-black text-ink flex items-center gap-2 mb-3">
+            <span class="text-2xl">👟</span> 鞋子怎麼穿最舒服？
+          </h3>
+          <p class="text-base md:text-lg text-ink/90 leading-relaxed">
+            歐洲古城多為<strong>「石板路」</strong>，走久了比較容易腳痠。請務必穿著<strong>防滑、好走、微防水的運動鞋或健走鞋</strong>，避免穿皮鞋或高跟鞋，讓雙腳輕鬆賞美景！
+          </p>
+        </div>
+
+        <!-- 卡片 3：健康與隨身物品 -->
+        <div class="bg-white rounded-3xl p-5 border-2 border-[#A0C4FF] shadow-sm">
+          <h3 class="text-xl font-black text-ink flex items-center gap-2 mb-3">
+            <span class="text-2xl">💊</span> 健康與隨身好物
+          </h3>
+          <ul class="space-y-2 text-base md:text-lg text-ink/90 leading-relaxed">
+            <li>• <strong>保溫瓶：</strong>歐洲餐廳多提供冷水，帶著裝熱水超暖心</li>
+            <li>• <strong>個人常備藥：</strong>請<strong>隨身攜帶</strong>，千萬不要放託運行李</li>
+            <li>• <strong>保濕用品：</strong>氣候較乾燥，記得帶護唇膏與保濕乳液</li>
+            <li>• <strong>歐規雙圓孔轉接頭 (220V)</strong> 與 <strong>墨鏡</strong>（晴天陽光刺眼）</li>
+          </ul>
+        </div>
+
+        <!-- 卡片 4：錢幣與治安提醒 -->
+        <div class="bg-white rounded-3xl p-5 border-2 border-[#FFADAD] shadow-sm">
+          <h3 class="text-xl font-black text-ink flex items-center gap-2 mb-3">
+            <span class="text-2xl">💶</span> 錢幣與治安小提醒
+          </h3>
+          <ul class="space-y-2 text-base md:text-lg text-ink/90 leading-relaxed">
+            <li>• <strong>奧地利</strong>使用<strong>歐元 (€)</strong></li>
+            <li>• <strong>捷克</strong>使用<strong>捷克克朗</strong>（部分觀光店家也收歐元）</li>
+            <li>• 護照與貴重錢財請<strong>貼身收納</strong></li>
+            <li>• 遊覽車上下車與人多廣場，記得多留意隨身包包喔！</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. 頁尾：雄獅旅遊聯絡資訊 -->
+  <footer class="max-w-6xl mx-auto px-4 mt-10">
+    <div class="bg-white rounded-3xl p-6 md:p-8 border-4 border-peach cute-card text-center">
+      <div class="inline-block px-4 py-1 rounded-full bg-coral text-white font-bold text-sm mb-3">
+        服務窗口・歡迎洽詢
+      </div>
+      <h3 class="text-xl md:text-2xl font-black text-ink">
+        雄獅旅遊｜高雄分公司企業服務部
+      </h3>
+      <p class="mt-2 text-base md:text-lg font-bold text-ink/90">
+        副理：朱詠潔
+      </p>
+      <div class="mt-4 flex flex-wrap justify-center gap-3 text-base md:text-lg">
+        <a href="tel:072137710" class="px-5 py-2.5 rounded-full bg-cream border-2 border-peach font-bold text-ink hover:bg-peach transition">
+          📞 07-2137710
+        </a>
+        <a href="mailto:meifangchu@liontravel.com" class="px-5 py-2.5 rounded-full bg-cream border-2 border-peach font-bold text-ink hover:bg-peach transition break-all">
+          ✉️ meifangchu@liontravel.com
+        </a>
+      </div>
+      <p class="mt-4 text-sm text-ink/60">
+        801 高雄市前金區中正四路211號18樓之1
+      </p>
+    </div>
+  </footer>
+
+  <!-- 互動腳本 -->
+  <script>
+    // 航班資料
+    const flightBatches = {
+      1: {
+        title: '梯次一：2027/03/03 ~ 03/11（維也納來回）',
+        badge: '中華航空直飛維也納',
+        outbound: {
+          date: '03/03（三）',
+          flight: '中華航空 CI063',
+          route: '桃園 TPE ✈️ 維也納 VIE',
+          time: '23:20 出發 → 03/04 06:50 抵達',
+          duration: '14h 30m'
+        },
+        inbound: {
+          date: '03/11（四）',
+          flight: '中華航空 CI064',
+          route: '維也納 VIE ✈️ 桃園 TPE',
+          time: '10:40 出發 → 03/12 05:30 抵達',
+          duration: '11h 50m'
+        }
+      },
+      2: {
+        title: '梯次二：2027/03/18 ~ 03/27（布拉格來回）',
+        badge: '中華航空直飛布拉格',
+        outbound: {
+          date: '03/18（四）',
+          flight: '中華航空 CI067',
+          route: '桃園 TPE ✈️ 布拉格 PRG',
+          time: '23:50 出發 → 03/19 06:45 抵達',
+          duration: '13h 55m'
+        },
+        inbound: {
+          date: '03/26（五）',
+          flight: '中華航空 CI068',
+          route: '布拉格 PRG ✈️ 桃園 TPE',
+          time: '10:40 出發 → 03/27 05:20 抵達',
+          duration: '11h 40m'
+        }
+      }
+    };
+
+    // 每日行程資料
+    const tourDays = [
+      {
+        id: 'overview',
+        label: '總覽',
+        cityKey: null,
+        cityName: '奧捷雙國 10 日總覽',
+        route: '桃園 ⇄ 布拉格 / 維也納 / 施泰爾 / 薩爾斯堡 / 哈修塔特 / 庫倫諾夫 / 赫魯波卡城堡',
+        highlights: [
+          { name: 'Day 1', desc: '桃園國際機場出發 → 夜宿機上', tag: '啟程' },
+          { name: 'Day 2', desc: '布拉格 → 維也納（百水公寓、熊布朗宮花園）', tag: '奧地利' },
+          { name: 'Day 3', desc: '維也納（霍夫堡、聖史蒂芬教堂）→ 施泰爾古城 → Linz', tag: '奧地利' },
+          { name: 'Day 4', desc: '薩爾斯堡老城 → 夢幻湖鎮哈修塔特 → Linz', tag: '世界遺產' },
+          { name: 'Day 5', desc: '庫倫諾夫 CK 小鎮 → 白色童話赫魯波卡城堡 → 捷克小鎮', tag: '捷克' },
+          { name: 'Day 6', desc: '布拉格老城廣場、舊市政廳及天文鐘', tag: '百塔之城' },
+          { name: 'Day 7', desc: '布拉格城堡區、查理大橋、猶太區', tag: '布拉格' },
+          { name: 'Day 8', desc: '伏爾他瓦河遊船 + Outlet 購物趣', tag: '特別安排' },
+          { name: 'Day 9', desc: '維也納或布拉格 → 桃園', tag: '返程' },
+          { name: 'Day 10', desc: '抵達桃園機場 → 溫暖的家', tag: '回家' }
+        ]
+      },
+      {
+        id: 'day1',
+        label: 'Day 1',
+        cityKey: null,
+        cityName: '桃園出發',
+        route: '桃園國際機場 TPE / 維也納 Vienna 或 布拉格 Praha',
+        intro: '今晚前往桃園國際機場集合，由專業領隊協助辦理出境手續後，搭乘舒適客機飛往歐洲，在萬呎高空伴著星光入眠，迎接精彩童話旅程！',
+        spots: [],
+        meals: { b: '溫暖的家', l: '溫暖的家', d: '溫暖的家' },
+        hotel: '夜宿機上'
+      },
+      {
+        id: 'day2',
+        label: 'Day 2',
+        cityKey: 'vienna',
+        cityName: '維也納',
+        route: '布拉格 Prague → 356km → 維也納 Vienna（市區觀光）',
+        spots: [
+          {
+            name: '百水公寓',
+            tag: '下車參觀',
+            desc: '由藝術家百水先生設計，以鮮豔色彩、不規則線條及綠意植栽聞名，充滿童趣與創意。'
+          },
+          {
+            name: '熊布朗宮花園',
+            tag: '下車參觀',
+            desc: '又稱美泉宮，曾是奧地利哈布斯堡王朝的夏宮。華麗的巴洛克式庭園擁有精緻花壇、雕像與海神噴泉。'
+          }
+        ],
+        meals: { b: '機上簡餐', l: '中式七菜一湯 (13歐元/位)', d: '維也納炸排料理 (18歐元/位)' },
+        hotel: '★★★★ Eventhotel 或 Mercure 或 NH 或 Voco 或同級'
+      },
+      {
+        id: 'day3',
+        label: 'Day 3',
+        cityKey: 'steyr',
+        cityName: '維也納 / 施泰爾',
+        route: '維也納 Vienna → 165km → 施泰爾 Steyr → 44km → 奧地利小鎮飯店 Linz',
+        spots: [
+          {
+            name: '霍夫堡皇宮',
+            tag: '下車參觀',
+            desc: '曾是哈布斯堡王朝的皇室居所，擁有超過 600 年輝煌歷史，融合哥德、文藝復興與巴洛克風格。'
+          },
+          {
+            name: '聖史蒂芬大教堂',
+            tag: '下車參觀',
+            desc: '奧地利最具代表性的哥德式教堂之一，高聳尖塔與繽紛彩色屋瓦是維也納重要地標。'
+          },
+          {
+            name: '施華洛世奇維也納旗艦店',
+            tag: '自行前往',
+            desc: '展示各式璀璨水晶飾品、珠寶及藝術創作，欣賞閃耀工藝。'
+          },
+          {
+            name: '施泰爾 Steyr',
+            tag: '下車參觀',
+            desc: '充滿中世紀風情的浪漫古城，恩斯河與施泰爾河在此交會，保留彩色歷史建築與古老廣場。'
+          }
+        ],
+        meals: { b: '飯店內用', l: '奧地利烤肋排三道式 (22歐元/位)', d: '中式七菜一湯 (13歐元/位)' },
+        hotel: "★★★★ Harry's home 或 Park INN 或 Courtyard 或 Arcotel 或 Wyndham 或同級"
+      },
+      {
+        id: 'day4',
+        label: 'Day 4',
+        cityKey: 'hallstatt',
+        cityName: '薩爾斯堡 / 哈修塔特',
+        route: '奧地利小鎮 Linz → 134km → 薩爾斯堡 → 77km → 哈爾斯塔特 → 75km → Linz',
+        spots: [
+          {
+            name: '薩爾斯堡老城 Salzburg',
+            tag: '入內參觀',
+            desc: '以音樂之都聞名，散落著與莫札特息息相關的史跡，充滿中世紀優美風情。'
+          },
+          {
+            name: '哈修塔特（哈爾斯塔特）Hallstatt',
+            tag: '下車參觀',
+            desc: '1997 年列入世界文化遺產！阿爾卑斯群山間的夢幻湖鎮，湖光山色宛如明信片般仙境。'
+          }
+        ],
+        meals: { b: '飯店內用', l: '維也納炸肉排料理 (18歐元/位)', d: '香煎鱒魚三道式 (15歐元/位)' },
+        hotel: "★★★★ Harry's home 或 Park INN 或 Courtyard 或 Arcotel 或 Wyndham 或同級"
+      },
+      {
+        id: 'day5',
+        label: 'Day 5',
+        cityKey: 'ck',
+        cityName: '庫倫諾夫 / 赫魯波卡城堡',
+        route: '奧地利小鎮 Linz → 73km → 庫倫諾夫 → 44km → 赫魯波卡城堡 → 捷克小鎮',
+        spots: [
+          {
+            name: '庫倫洛夫（CK 小鎮）',
+            tag: '下車參觀',
+            desc: '世界文化遺產！伏爾他瓦河蜿蜒環繞古城，紅瓦屋頂與石板街道宛如歐洲最美童話小鎮。'
+          },
+          {
+            name: '庫倫洛夫城堡',
+            tag: '下車參觀',
+            desc: '規模在捷克境內僅次於布拉格城堡，可俯瞰小鎮迷人紅瓦白牆景色。'
+          },
+          {
+            name: '赫魯波卡城堡 Hluboká Castle',
+            tag: '入內參觀',
+            desc: '被譽為「捷克白色童話城堡」，以英國溫莎城堡為靈感，潔白優雅的新哥德式建築令人驚艷。'
+          }
+        ],
+        meals: { b: '飯店內用', l: '古城特色牛排料理 (21歐元/位)', d: '中式七菜一湯 (13歐元/位)' },
+        hotel: '★★★★ Clarion Congress 或 Grand Hotel Zvon 或同級'
+      },
+      {
+        id: 'day6',
+        label: 'Day 6',
+        cityKey: 'prague',
+        cityName: '布拉格老城',
+        route: '捷克小鎮 → 147km → 布拉格 Prague（老城觀光）',
+        spots: [
+          {
+            name: '布拉格老城廣場',
+            tag: '下車參觀',
+            desc: '四周環繞哥德式與巴洛克式建築，包括泰恩教堂、聖尼古拉教堂及舊市政廳，熱鬧非凡。'
+          },
+          {
+            name: '布拉格舊市政廳及天文鐘',
+            tag: '下車參觀',
+            desc: '建於 15 世紀的精美天文鐘，每逢整點十二門徒人偶依序現身搭配鐘聲演出，超值得欣賞！'
+          }
+        ],
+        meals: { b: '飯店內用', l: '捷克烤鴨料理 (18歐元/位)', d: '中式七菜一湯 (13歐元/位)' },
+        hotel: '★★★★ Don Giovanni Prague 或 Clarion Congress Hotel Prague 或同級'
+      },
+      {
+        id: 'day7',
+        label: 'Day 7',
+        cityKey: 'prague',
+        cityName: '布拉格城堡區',
+        route: '布拉格市區觀光【城堡區 - 查理大橋 - 猶太區】',
+        spots: [
+          {
+            name: '布拉格城堡區',
+            tag: '下車參觀',
+            desc: '世界規模最大古城堡建築群之一，包含聖維特大教堂、舊皇宮及黃金巷，可俯瞰浪漫紅瓦屋頂。'
+          },
+          {
+            name: '查理大橋',
+            tag: '下車參觀',
+            desc: '橫跨伏爾他瓦河的經典石橋，橋上矗立精美巴洛克雕像，是拍照留念的必訪地標。'
+          },
+          {
+            name: '布拉格猶太區',
+            tag: '下車參觀',
+            desc: '擁有古老猶太教堂、猶太墓園及卡夫卡雕像，感受獨特歷史與文化風情。'
+          }
+        ],
+        meals: { b: '飯店內用', l: '中式七菜一湯 (13歐元/位)', d: '捷克特色豬腳料理 (18歐元/位)' },
+        hotel: '★★★★ Don Giovanni Prague 或 Clarion Congress Hotel Prague 或同級'
+      },
+      {
+        id: 'day8',
+        label: 'Day 8',
+        cityKey: 'prague',
+        cityName: '布拉格遊船 & 購物',
+        route: '布拉格市區觀光【伏爾他瓦河遊船 - OUTLET 血拚購物趣】',
+        spots: [
+          {
+            name: '伏爾他瓦河遊船',
+            tag: '特別安排',
+            desc: '搭船悠遊捷克最長的伏爾他瓦河，從河上輕鬆欣賞布拉格城堡、查理大橋與兩岸古典建築！'
+          },
+          {
+            name: 'Fashion Arena Prague Outlet',
+            tag: '購物趣',
+            desc: '布拉格近郊最大購物商城，折扣最高至 70% OFF，自由逛街採買伴手禮。'
+          }
+        ],
+        meals: { b: '飯店內用', l: '伏爾他瓦河遊船百匯 (25歐元/位)', d: '中式合菜七菜一湯 (13歐元/位)' },
+        hotel: '★★★★ Don Giovanni Prague 或 Clarion Congress Hotel Prague 或同級'
+      },
+      {
+        id: 'day9',
+        label: 'Day 9',
+        cityKey: null,
+        cityName: '返程飛往台灣',
+        route: '維也納 Vienna 或 布拉格 Prague / 桃園 TPE',
+        intro: '帶著滿滿的美好回憶與精采照片，前往機場搭機返回台灣，祝您一路平安順心！',
+        spots: [],
+        meals: { b: '配合班機簡易餐盒', l: '機上簡餐', d: '機上簡餐' },
+        hotel: '夜宿機上'
+      },
+      {
+        id: 'day10',
+        label: 'Day 10',
+        cityKey: null,
+        cityName: '平安抵台',
+        route: '抵達桃園國際機場',
+        intro: '今日平安返抵國門桃園國際機場，圓滿結束這趟難忘的「奧捷雙國・童話仙境 10 日」之旅！',
+        spots: [],
+        meals: { b: '溫暖的家', l: '溫暖的家', d: '溫暖的家' },
+        hotel: '溫暖的家'
+      }
+    ];
+
+    // 狀態管理
+    let isLargeFont = false;
+    let activeDayId = 'overview';
+
+    // 字體放大切換
+    function toggleFontSize() {
+      isLargeFont = !isLargeFont;
+      document.documentElement.classList.toggle('large-font', isLargeFont);
+      document.getElementById('fontSizeLabel').textContent = isLargeFont ? '恢復預設' : '字體放大';
+    }
+
+    // 選擇出發梯次
+    function selectBatch(num) {
+      const b1 = document.getElementById('btnBatch1');
+      const b2 = document.getElementById('btnBatch2');
+      if (num === 1) {
+        b1.className = 'px-5 py-3 rounded-2xl font-bold text-base md:text-lg transition shadow-md border-2 bg-coral text-white border-white';
+        b2.className = 'px-5 py-3 rounded-2xl font-bold text-base md:text-lg transition shadow-md border-2 bg-white text-ink border-peach hover:bg-cream';
+      } else {
+        b2.className = 'px-5 py-3 rounded-2xl font-bold text-base md:text-lg transition shadow-md border-2 bg-coral text-white border-white';
+        b1.className = 'px-5 py-3 rounded-2xl font-bold text-base md:text-lg transition shadow-md border-2 bg-white text-ink border-peach hover:bg-cream';
+      }
+
+      const data = flightBatches[num];
+      const card = document.getElementById('flightCard');
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b-2 border-dashed border-peach">
+          <h3 class="text-lg md:text-xl font-black text-ink">${data.title}</h3>
+          <span class="px-3 py-1 rounded-full bg-skysoft text-skydeep font-bold text-sm">${data.badge}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-cream rounded-2xl p-4 border-2 border-peach">
+            <div class="text-sm font-black text-coral mb-1">🛫 去程參考航班｜${data.outbound.date}</div>
+            <div class="text-lg font-black text-ink">${data.outbound.flight}</div>
+            <div class="text-base font-bold text-ink/85 mt-1">${data.outbound.route}</div>
+            <div class="text-base text-ink/80 mt-1">${data.outbound.time}</div>
+            <div class="text-sm font-bold text-mint mt-1">飛行時間：${data.outbound.duration}</div>
+          </div>
+          <div class="bg-cream rounded-2xl p-4 border-2 border-peach">
+            <div class="text-sm font-black text-skydeep mb-1">🛬 回程參考航班｜${data.inbound.date}</div>
+            <div class="text-lg font-black text-ink">${data.inbound.flight}</div>
+            <div class="text-base font-bold text-ink/85 mt-1">${data.inbound.route}</div>
+            <div class="text-base text-ink/80 mt-1">${data.inbound.time}</div>
+            <div class="text-sm font-bold text-mint mt-1">飛行時間：${data.inbound.duration}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 取得標籤配色
+    function getTagStyle(tag) {
+      if (tag === '入內參觀') return 'bg-mint text-white';
+      if (tag === '特別安排') return 'bg-coral text-white';
+      if (tag === '自行前往') return 'bg-sunny text-ink';
+      if (tag === '購物趣') return 'bg-[#9B5DE5] text-white';
+      return 'bg-skysoft text-skydeep';
+    }
+
+    // 高亮地圖節點
+    function highlightMapNode(cityKey, labelText) {
+      document.querySelectorAll('.map-node').forEach(el => el.classList.remove('active'));
+      if (cityKey) {
+        const node = document.getElementById(`node-${cityKey}`);
+        if (node) node.classList.add('active');
+      }
+      document.getElementById('activeCityBadge').textContent = labelText || '總覽';
+    }
+
+    // 地圖點擊事件
+    function focusCity(cityKey, dayId) {
+      activeDayId = dayId;
+      renderTabs();
+      renderTabContent();
+      const dayData = tourDays.find(d => d.id === dayId);
+      highlightMapNode(cityKey, dayData ? dayData.cityName : '總覽');
+      document.getElementById('itinerary-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // 切換頁籤
+    function selectDay(dayId) {
+      activeDayId = dayId;
+      renderTabs();
+      renderTabContent();
+      const dayData = tourDays.find(d => d.id === dayId);
+      highlightMapNode(dayData ? dayData.cityKey : null, dayData ? dayData.cityName : '總覽');
+    }
+
+    // 渲染橫向頁籤
+    function renderTabs() {
+      const container = document.getElementById('tabsContainer');
+      container.innerHTML = tourDays.map(day => {
+        const isActive = day.id === activeDayId;
+        const activeClass = isActive
+          ? 'bg-coral text-white border-coral shadow-md scale-[1.03]'
+          : 'bg-white text-ink border-peach hover:bg-cream';
+        return `
+          <button
+            type="button"
+            onclick="selectDay('${day.id}')"
+            class="shrink-0 px-5 py-3 rounded-2xl border-2 font-black text-base md:text-lg transition ${activeClass}"
+          >
+            ${day.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 渲染頁籤內容
+    function renderTabContent() {
+      const day = tourDays.find(d => d.id === activeDayId);
+      const container = document.getElementById('tabContent');
+
+      if (day.id === 'overview') {
+        container.innerHTML = `
+          <div class="mb-5">
+            <h3 class="text-2xl md:text-3xl font-black text-ink">🌟 ${day.cityName}</h3>
+            <p class="mt-2 text-base md:text-lg text-ink/80 font-bold bg-cream px-4 py-2.5 rounded-2xl inline-block border border-peach">
+              ${day.route}
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${day.highlights.map((h, idx) => `
+              <button
+                type="button"
+                onclick="selectDay('day${idx + 1}')"
+                class="text-left bg-cream hover:bg-peach/60 transition rounded-2xl p-4 border-2 border-peach flex items-center justify-between gap-3"
+              >
+                <div>
+                  <div class="font-black text-coral text-base md:text-lg">${h.name}</div>
+                  <div class="text-ink font-bold text-base mt-0.5">${h.desc}</div>
+                </div>
+                <span class="shrink-0 px-3 py-1 rounded-full bg-white text-ink/80 text-xs font-bold border border-peach">
+                  查看 👉
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const spotsHtml = day.spots.length > 0
+        ? `
+          <div class="space-y-3 mt-5">
+            <h4 class="text-lg md:text-xl font-black text-ink flex items-center gap-2">
+              <span>📍</span> 精選景點介紹
+            </h4>
+            ${day.spots.map(s => `
+              <div class="bg-cream rounded-2xl p-4 border-2 border-peach">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="text-lg md:text-xl font-black text-ink">${s.name}</span>
+                  <span class="px-3 py-0.5 rounded-full text-sm font-bold ${getTagStyle(s.tag)}">${s.tag}</span>
+                </div>
+                <p class="text-base md:text-lg text-ink/85 leading-relaxed">${s.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        `
+        : `
+          <div class="bg-cream rounded-2xl p-5 border-2 border-peach mt-5 text-base md:text-lg text-ink/90 leading-relaxed">
+            ${day.intro}
+          </div>
+        `;
+
+      container.innerHTML = `
+        <div class="pb-4 border-b-2 border-dashed border-peach">
+          <div class="inline-block px-4 py-1 rounded-full bg-coral text-white font-black text-sm md:text-base mb-2">
+            ${day.label}
+          </div>
+          <h3 class="text-2xl md:text-3xl font-black text-ink">${day.cityName}</h3>
+          <p class="mt-2 text-base md:text-lg font-bold text-skydeep">
+            🚌 路線：${day.route}
+          </p>
+        </div>
+
+        ${spotsHtml}
+
+        <!-- 餐食與住宿 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+          <div class="bg-[#FFF4E6] rounded-2xl p-4 border-2 border-[#FFD8A8]">
+            <h4 class="text-lg font-black text-ink mb-2 flex items-center gap-1.5">
+              <span>🍽️</span> 今日餐食
+            </h4>
+            <ul class="space-y-1.5 text-base md:text-lg text-ink/90">
+              <li><strong>早餐：</strong>${day.meals.b}</li>
+              <li><strong>午餐：</strong>${day.meals.l}</li>
+              <li><strong>晚餐：</strong>${day.meals.d}</li>
+            </ul>
+          </div>
+          <div class="bg-[#EEF7FF] rounded-2xl p-4 border-2 border-[#B8DAFF]">
+            <h4 class="text-lg font-black text-ink mb-2 flex items-center gap-1.5">
+              <span>🏨</span> 住宿安排
+            </h4>
+            <p class="text-base md:text-lg text-ink/90 font-bold leading-relaxed">
+              ${day.hotel}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // 初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      selectBatch(1);
+      renderTabs();
+      renderTabContent();
+    });
+  </script>
+</body>
+</html>
